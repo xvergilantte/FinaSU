@@ -2,7 +2,7 @@ menu "KernelSU"
 
 config KSU
 	tristate "KernelSU function support"
-	depends on KPROBES && EXT4_FS
+	depends on EXT4_FS
 	default y
 	help
 	  Enable kernel-level root privileges on Android System.
@@ -14,7 +14,7 @@ config KSU
 choice
 	prompt "KernelSU syscall hook backend"
 	depends on KSU
-	default KSU_HOOK_TRACEPOINT
+	default KSU_HOOK_SUSFS_INLINE
 	help
 	  Choose how KernelSU enters its syscall handlers. This choice is fixed at
 	  build time; the Manager does not switch it at runtime.
@@ -82,7 +82,7 @@ config KSU_SUSFS
 	bool "KernelSU addon - SUSFS"
 	depends on KSU=y
 	depends on THREAD_INFO_IN_TASK
-	default n
+	default y
 	help
 	  Compile the KernelSU side of the SUSFS interface. The SUSFS kernel
 	  implementation still has to be applied to the kernel tree, and
